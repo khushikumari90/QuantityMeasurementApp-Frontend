@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quantity Measurement</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+  <!-- ===== AUTH SECTION ===== -->
+  <section id="auth-section" class="auth-section">
+    <!-- Animated Background -->
+    <div class="auth-bg">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <div class="bg-orb orb-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Theme Toggle on Auth -->
+    <button class="theme-toggle-auth" id="themeToggleAuth" title="Toggle theme" onclick="toggleTheme()">
+      <span class="theme-icon">☀</span>
+    </button>
+
+    <div class="auth-container">
+      <!-- Brand Panel -->
+      <div class="auth-brand">
+        <div class="brand-logo">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="22" stroke="var(--gold)" stroke-width="2"/>
+            <path d="M14 34L24 14L34 34" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M17 28H31" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="24" cy="24" r="3" fill="var(--gold)"/>
+          </svg>
+        </div>
+        <h1 class="brand-name">Quantity Measurement</h1>
+        <p class="brand-tagline">Measurement Intelligence</p>
+        <div class="brand-features">
+          <div class="feature-pill">⚖ Convert</div>
+          <div class="feature-pill">⇄ Compare</div>
+          <div class="feature-pill">∑ Calculate</div>
+        </div>
+        <p class="brand-desc">Transform how you interact with units — length, weight, temperature, volume and more in one elegant interface.</p>
+      </div>
+
+      <!-- Auth Card -->
+      <div class="auth-card">
+        <!-- Tabs -->
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="loginTab" onclick="switchTab('login')">Sign In</button>
+          <button class="auth-tab" id="signupTab" onclick="switchTab('signup')">Create Account</button>
+          <div class="tab-slider" id="tabSlider"></div>
+        </div>
+
+        <!-- Login Form -->
+        <div class="auth-form" id="loginForm">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <div class="input-wrap">
+              <span class="input-icon">✉</span>
+              <input type="email" class="form-input" id="loginEmail" placeholder="you@example.com" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="input-wrap">
+              <span class="input-icon">⚿</span>
+              <input type="password" class="form-input" id="loginPassword" placeholder="••••••••" />
+              <button class="toggle-pwd" onclick="togglePwd('loginPassword', this)">👁</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="checkbox-label">
+              <input type="checkbox" /> Remember me
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+          <button class="btn-primary" onclick="handleLogin()">
+            <span>Sign In</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <div class="divider"><span>or continue with</span></div>
+          <button class="btn-google" onclick="handleGoogleSignIn()">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Continue with Google
+          </button>
+        </div>
+
+        <!-- Signup Form -->
+        <div class="auth-form hidden" id="signupForm">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <div class="input-wrap">
+                <span class="input-icon">◉</span>
+                <input type="text" class="form-input" id="firstName" placeholder="Alex" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <div class="input-wrap">
+                <span class="input-icon">◉</span>
+                <input type="text" class="form-input" id="lastName" placeholder="Morgan" />
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <div class="input-wrap">
+              <span class="input-icon">✉</span>
+              <input type="email" class="form-input" id="signupEmail" placeholder="you@example.com" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="input-wrap">
+              <span class="input-icon">⚿</span>
+              <input type="password" class="form-input" id="signupPassword" placeholder="Min. 8 characters" />
+              <button class="toggle-pwd" onclick="togglePwd('signupPassword', this)">👁</button>
+            </div>
+            <div class="pwd-strength" id="pwdStrength"><div class="strength-bar" id="strengthBar"></div></div>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-label terms">
+              <input type="checkbox" id="termsCheck" /> I agree to the <a href="#">Terms & Privacy Policy</a>
+            </label>
+          </div>
+          <button class="btn-primary" onclick="handleSignup()">
+            <span>Create Account</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <div class="divider"><span>or sign up with</span></div>
+          <button class="btn-google" onclick="handleGoogleSignIn()">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Sign up with Google
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DASHBOARD SECTION ===== -->
+  <section id="dashboard-section" class="dashboard-section hidden">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="22" stroke="var(--gold)" stroke-width="2"/>
+          <path d="M14 34L24 14L34 34" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17 28H31" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="sidebar-brand-text">Quantity Measurement</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" onclick="showPanel('overview')" data-panel="overview">
+          <span class="nav-icon">⌂</span><span class="nav-label">Overview</span>
+        </button>
+        <button class="nav-item" onclick="showPanel('converter')" data-panel="converter">
+          <span class="nav-icon">⇄</span><span class="nav-label">Converter</span>
+        </button>
+        <button class="nav-item" onclick="showPanel('compare')" data-panel="compare">
+          <span class="nav-icon">⚖</span><span class="nav-label">Compare</span>
+        </button>
+        <button class="nav-item" onclick="showPanel('arithmetic')" data-panel="arithmetic">
+          <span class="nav-icon">∑</span><span class="nav-label">Arithmetic</span>
+        </button>
+        <button class="nav-item" onclick="showPanel('history')" data-panel="history">
+          <span class="nav-icon">↺</span><span class="nav-label">History</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle-sidebar" id="themeToggleSidebar" onclick="toggleTheme()">
+          <span class="theme-icon-s">☀</span>
+          <span class="theme-label-s">Light Mode</span>
+        </button>
+        <button class="logout-btn" onclick="handleLogout()">
+          <span>⏻</span> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <button class="hamburger" onclick="toggleSidebar()">
+        <span></span><span></span><span></span>
+      </button>
+      <span class="mobile-brand">QuantaFlow</span>
+      <button class="theme-toggle-mobile" onclick="toggleTheme()"><span class="theme-icon-m">☀</span></button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <div class="page-title-wrap">
+          <h2 class="page-title" id="pageTitle">Overview</h2>
+          <p class="page-sub" id="pageSub">Your measurement dashboard</p>
+        </div>
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <span class="user-name" id="userName">Alex</span>
+        </div>
+      </div>
+
+      <!-- ── OVERVIEW PANEL ── -->
+      <div class="panel active" id="panel-overview">
+        <div class="overview-stats">
+          <div class="stat-card">
+            <div class="stat-icon">⇄</div>
+            <div class="stat-info">
+              <span class="stat-value" id="conversionCount">0</span>
+              <span class="stat-label">Conversions Done</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⚖</div>
+            <div class="stat-info">
+              <span class="stat-value" id="compareCount">0</span>
+              <span class="stat-label">Comparisons Made</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">∑</div>
+            <div class="stat-info">
+              <span class="stat-value" id="arithCount">0</span>
+              <span class="stat-label">Calculations</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">↺</div>
+            <div class="stat-info">
+              <span class="stat-value" id="historyCount">0</span>
+              <span class="stat-label">History Items</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="overview-grid">
+          <div class="quick-card" onclick="showPanel('converter')">
+            <div class="qc-header">
+              <span class="qc-icon">⇄</span>
+              <span class="qc-badge">4 types</span>
+            </div>
+            <h3>Unit Converter</h3>
+            <p>Convert between length, weight, temperature and volume units instantly.</p>
+            <span class="qc-arrow">→</span>
+          </div>
+          <div class="quick-card" onclick="showPanel('compare')">
+            <div class="qc-header">
+              <span class="qc-icon">⚖</span>
+              <span class="qc-badge">Side by side</span>
+            </div>
+            <h3>Quantity Compare</h3>
+            <p>Compare two quantities across different units with a visual indicator.</p>
+            <span class="qc-arrow">→</span>
+          </div>
+          <div class="quick-card" onclick="showPanel('arithmetic')">
+            <div class="qc-header">
+              <span class="qc-icon">∑</span>
+              <span class="qc-badge">Smart ops</span>
+            </div>
+            <h3>Arithmetic Ops</h3>
+            <p>Add, subtract, multiply & divide quantities with automatic unit handling.</p>
+            <span class="qc-arrow">→</span>
+          </div>
+        </div>
+
+        <div class="recent-section">
+          <h3 class="section-heading">Recent Activity</h3>
+          <div id="recentActivity" class="recent-list">
+            <div class="empty-state">
+              <span>∅</span>
+              <p>No recent activity yet. Start converting!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CONVERTER PANEL ── -->
+      <div class="panel" id="panel-converter">
+        <div class="category-tabs">
+          <button class="cat-tab active" onclick="switchCategory('length', this)">📏 Length</button>
+          <button class="cat-tab" onclick="switchCategory('weight', this)">⚖ Weight</button>
+          <button class="cat-tab" onclick="switchCategory('temperature', this)">🌡 Temperature</button>
+          <button class="cat-tab" onclick="switchCategory('volume', this)">🧪 Volume</button>
+        </div>
+
+        <div class="converter-card">
+          <div class="converter-row">
+            <div class="conv-input-group">
+              <label class="conv-label">From</label>
+              <input type="number" class="conv-input" id="convFromVal" placeholder="Enter value" oninput="liveConvert()" />
+              <select class="conv-select" id="convFromUnit" onchange="liveConvert()"></select>
+            </div>
+            <button class="swap-btn" onclick="swapConversion()">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
+            </button>
+            <div class="conv-input-group">
+              <label class="conv-label">To</label>
+              <input type="number" class="conv-input" id="convToVal" placeholder="Result" readonly />
+              <select class="conv-select" id="convToUnit" onchange="liveConvert()"></select>
+            </div>
+          </div>
+
+          <div class="conv-result-banner" id="convResultBanner">
+            <span id="convResultText">Enter a value to convert</span>
+          </div>
+
+          <div class="formula-note" id="formulaNote"></div>
+
+          <button class="btn-primary btn-action" onclick="saveConversion()">
+            <span>Save to History</span>
+          </button>
+        </div>
+
+        <div class="ref-table-wrap">
+          <h3 class="section-heading">Quick Reference Table</h3>
+          <div class="ref-table" id="refTable"></div>
+        </div>
+      </div>
+
+      <!-- ── COMPARE PANEL ── -->
+      <div class="panel" id="panel-compare">
+        <div class="category-tabs">
+          <button class="cat-tab active" onclick="switchCatCompare('length', this)">📏 Length</button>
+          <button class="cat-tab" onclick="switchCatCompare('weight', this)">⚖ Weight</button>
+          <button class="cat-tab" onclick="switchCatCompare('temperature', this)">🌡 Temperature</button>
+          <button class="cat-tab" onclick="switchCatCompare('volume', this)">🧪 Volume</button>
+        </div>
+
+        <div class="compare-card">
+          <div class="compare-inputs">
+            <div class="cmp-input-group">
+              <label class="conv-label">Quantity A</label>
+              <input type="number" class="conv-input" id="cmpA" placeholder="Value A" oninput="liveCompare()" />
+              <select class="conv-select" id="cmpUnitA" onchange="liveCompare()"></select>
+            </div>
+            <div class="vs-badge">VS</div>
+            <div class="cmp-input-group">
+              <label class="conv-label">Quantity B</label>
+              <input type="number" class="conv-input" id="cmpB" placeholder="Value B" oninput="liveCompare()" />
+              <select class="conv-select" id="cmpUnitB" onchange="liveCompare()"></select>
+            </div>
+          </div>
+
+          <div class="compare-visual" id="compareVisual">
+            <div class="cmp-bar-wrap">
+              <div class="cmp-label-a">A</div>
+              <div class="cmp-bars">
+                <div class="cmp-bar bar-a" id="barA" style="width:50%"></div>
+                <div class="cmp-bar bar-b" id="barB" style="width:50%"></div>
+              </div>
+              <div class="cmp-label-b">B</div>
+            </div>
+            <div class="cmp-verdict" id="cmpVerdict">Enter values to compare</div>
+            <div class="cmp-detail" id="cmpDetail"></div>
+          </div>
+
+          <button class="btn-primary btn-action" onclick="saveComparison()">Save to History</button>
+        </div>
+      </div>
+
+      <!-- ── ARITHMETIC PANEL ── -->
+      <div class="panel" id="panel-arithmetic">
+        <div class="category-tabs">
+          <button class="cat-tab active" onclick="switchCatArith('length', this)">📏 Length</button>
+          <button class="cat-tab" onclick="switchCatArith('weight', this)">⚖ Weight</button>
+          <button class="cat-tab" onclick="switchCatArith('temperature', this)">🌡 Temperature</button>
+          <button class="cat-tab" onclick="switchCatArith('volume', this)">🧪 Volume</button>
+        </div>
+
+        <div class="arith-card">
+          <div class="arith-inputs">
+            <div class="arith-input-group">
+              <label class="conv-label">Value A</label>
+              <input type="number" class="conv-input" id="arithA" placeholder="Value" />
+              <select class="conv-select" id="arithUnitA"></select>
+            </div>
+            <div class="arith-ops">
+              <button class="op-btn active" onclick="selectOp('+', this)">+</button>
+              <button class="op-btn" onclick="selectOp('-', this)">−</button>
+              <button class="op-btn" onclick="selectOp('*', this)">×</button>
+              <button class="op-btn" onclick="selectOp('/', this)">÷</button>
+            </div>
+            <div class="arith-input-group">
+              <label class="conv-label">Value B</label>
+              <input type="number" class="conv-input" id="arithB" placeholder="Value" />
+              <select class="conv-select" id="arithUnitB"></select>
+            </div>
+          </div>
+
+          <div class="arith-result-unit">
+            <label class="conv-label">Result Unit</label>
+            <select class="conv-select" id="arithResultUnit" style="width:200px"></select>
+          </div>
+
+          <button class="btn-primary btn-action" onclick="computeArith()">
+            <span>Calculate</span>
+            <span>=</span>
+          </button>
+
+          <div class="arith-result" id="arithResult">
+            <div class="ar-placeholder">Result will appear here</div>
+          </div>
+
+          <button class="btn-secondary btn-action" onclick="saveArith()">Save to History</button>
+        </div>
+      </div>
+
+      <!-- ── HISTORY PANEL ── -->
+      <div class="panel" id="panel-history">
+        <div class="history-controls">
+          <div class="filter-group">
+            <button class="filter-btn active" onclick="filterHistory('all', this)">All</button>
+            <button class="filter-btn" onclick="filterHistory('conversion', this)">Conversions</button>
+            <button class="filter-btn" onclick="filterHistory('comparison', this)">Comparisons</button>
+            <button class="filter-btn" onclick="filterHistory('arithmetic', this)">Arithmetic</button>
+          </div>
+          <button class="btn-danger" onclick="clearHistory()">Clear All</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="empty-state">
+            <span>↺</span>
+            <p>No history yet. Use the tools above!</p>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </section>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
