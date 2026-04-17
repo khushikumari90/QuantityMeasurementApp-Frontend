@@ -1,0 +1,77 @@
+<section class="auth-shell">
+  <button class="theme-orb" type="button" (click)="toggleTheme()">
+    <span>{{ currentThemeIcon }}</span>
+    <span>{{ currentTheme === 'light' ? 'Light' : 'Dark' }}</span>
+  </button>
+
+  <div class="auth-stage">
+    <section class="brand-panel">
+      <div class="brand-lockup">
+        <div class="brand-seal">K</div>
+        <p class="brand-kicker">Measurement Intelligence</p>
+        <h1>Quantity<br>Measurement</h1>
+        <div class="feature-pills">
+          <span><b>&#8646;</b> Convert</span>
+          <span><b>&#9878;</b> Compare</span>
+          <span><b>&#8721;</b> Calculate</span>
+        </div>
+        <p class="brand-copy">
+          Transform how you interact with units across length, weight, temperature and volume in one elegant workspace.
+        </p>
+      </div>
+    </section>
+
+    <section class="auth-card glass-card">
+      <div class="auth-tabs">
+        <button class="tab-button active" type="button">Sign In</button>
+        <a class="tab-button" routerLink="/signup">Create Account</a>
+      </div>
+
+      <!-- <p class="status-note" [class.error]="!authServiceAvailable">
+        {{ authServiceAvailable ? 'Auth service connected. Sign in and sign up are ready.' : 'Auth service is not reachable on port 8082 right now.' }}
+      </p> -->
+
+      <form [formGroup]="form" (ngSubmit)="login()" class="auth-form">
+        <label>
+          <span>Email Address</span>
+          <div class="field-shell">
+            <span class="field-icon">&#9993;</span>
+            <input type="email" formControlName="username" placeholder="you@example.com">
+          </div>
+        </label>
+
+        <label>
+          <span>Password</span>
+          <div class="field-shell">
+            <span class="field-icon">&#9673;</span>
+            <input type="password" formControlName="password" placeholder="Enter your password">
+          </div>
+        </label>
+
+        <div class="auth-row">
+          <label class="remember-toggle">
+            <input type="checkbox" formControlName="rememberMe">
+            <span class="remember-label">Remember me</span>
+          </label>
+          <span class="muted-link">Secure sign in</span>
+        </div>
+
+        <button class="primary-btn submit-btn" type="submit">Sign In <span>&#8594;</span></button>
+      </form>
+
+      <div class="divider"><span>or continue with</span></div>
+
+      <div class="social-stack">
+        <div id="google-login-button" class="google-slot"></div>
+        <p class="oauth-note" *ngIf="googleButtonAvailable; else googleUnavailable">
+          Google sign-in is available.
+        </p>
+        <ng-template #googleUnavailable>
+          <p class="oauth-note">Google sign-in could not load. Check internet access and your OAuth client configuration.</p>
+        </ng-template>
+      </div>
+
+      <button class="secondary-btn guest-btn" type="button" (click)="loginAsGuest()">Continue as Guest</button>
+    </section>
+  </div>
+</section>

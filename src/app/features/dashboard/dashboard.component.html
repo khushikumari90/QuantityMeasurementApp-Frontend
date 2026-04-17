@@ -1,0 +1,246 @@
+<main class="dashboard-shell">
+  <aside class="sidebar glass-card">
+    <div class="brand-block">
+      <div class="brand-mark">K</div>
+      <div>
+        <h1>Quantity<br>Measurement</h1>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button
+        *ngFor="let tab of tabs"
+        type="button"
+        class="nav-item"
+        [class.active]="activeTab === tab"
+        (click)="setTab(tab)">
+        <span class="nav-icon">{{ tabMeta[tab].accent }}</span>
+        <span>{{ tabMeta[tab].label }}</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="secondary-btn footer-btn" type="button" (click)="setTab('OVERVIEW')">
+        {{ currentUser?.isGuest ? 'Guest Mode' : 'Workspace' }}
+      </button>
+      <button class="secondary-btn footer-btn danger" type="button" (click)="logout()">Logout</button>
+    </div>
+  </aside>
+
+  <section class="dashboard-main">
+    <header class="topbar">
+      <div>
+        <h2>{{ currentHeading.title }}</h2>
+        <p>{{ currentHeading.subtitle }}</p>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="theme-toggle" type="button" (click)="toggleTheme()">
+          <span class="theme-icon">{{ currentThemeIcon }}</span>
+          <span>{{ currentThemeLabel }}</span>
+        </button>
+
+        <div class="user-chip glass-card">
+          <div class="user-avatar">{{ currentUser?.fullName?.charAt(0) || 'G' }}</div>
+          <div>
+            <strong>{{ currentUser?.isGuest ? 'Guest' : currentUser?.fullName }}</strong>
+            <span>{{ currentUser?.isGuest ? 'Local session' : currentUser?.provider }}</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section *ngIf="activeTab === 'OVERVIEW'" class="overview-grid">
+      <div class="metric-card glass-card">
+        <div class="metric-icon">&#8646;</div>
+        <div>
+          <strong>{{ countHistory('convert') }}</strong>
+          <span>Conversions Done</span>
+        </div>
+      </div>
+      <div class="metric-card glass-card">
+        <div class="metric-icon">&#9878;</div>
+        <div>
+          <strong>{{ countHistory('compare') }}</strong>
+          <span>Comparisons Made</span>
+        </div>
+      </div>
+      <div class="metric-card glass-card">
+        <div class="metric-icon">&#8721;</div>
+        <div>
+          <strong>{{ countHistory('calculate') }}</strong>
+          <span>Calculations</span>
+        </div>
+      </div>
+      <div class="metric-card glass-card">
+        <div class="metric-icon">&#8634;</div>
+        <div>
+          <strong>{{ history.length }}</strong>
+          <span>History Items</span>
+        </div>
+      </div>
+
+      <button class="feature-card glass-card" type="button" (click)="setTab('CONVERT')">
+        <span class="feature-icon">&#8646;</span>
+        <h3>Unit Converter</h3>
+        <p>Convert between length, weight, temperature and volume units instantly.</p>
+      </button>
+
+      <button class="feature-card glass-card" type="button" (click)="setTab('COMPARE')">
+        <span class="feature-icon">&#9878;</span>
+        <h3>Quantity Compare</h3>
+        <p>Compare two quantities across different units with a visual indicator.</p>
+      </button>
+
+      <button class="feature-card glass-card" type="button" (click)="setTab('ARITHMETIC')">
+        <span class="feature-icon">&#8721;</span>
+        <h3>Arithmetic Ops</h3>
+        <p>Add, subtract, multiply and divide quantities with automatic unit handling.</p>
+      </button>
+
+      <article class="recent-panel glass-card">
+        <div class="section-title">
+          <h3>Recent Activity</h3>
+        </div>
+
+        <div *ngIf="historyPreview.length; else recentEmpty" class="history-list compact">
+          <div class="history-item" *ngFor="let item of historyPreview">
+            <div>
+              <strong>{{ item.operationType }}</strong>
+              <p>{{ item.inputData }}</p>
+            </div>
+            <div>
+              <strong>{{ item.outputData }}</strong>
+              <p>{{ item.timestamp | date: 'medium' }}</p>
+            </div>
+          </div>
+        </div>
+
+        <ng-template #recentEmpty>
+          <p class="empty-copy centered">No recent activity yet. Start converting.</p>
+        </ng-template>
+      </article>
+    </section>
+
+    <section *ngIf="activeTab !== 'OVERVIEW'" class="workspace-panel glass-card">
+      <div class="category-row" *ngIf="activeTab !== 'HISTORY'">
+        <button
+          *ngFor="let category of categories"
+          type="button"
+          class="category-btn"
+          [class.active]="selectedCategory === category"
+          (click)="setCategory(category)">
+          {{ formatLabel(category) }}
+        </button>
+      </div>
+
+      <div class="tool-layout" *ngIf="activeTab !== 'HISTORY'">
+        <div class="input-column">
+          <div class="form-grid" [class.compare-grid]="activeTab === 'COMPARE'">
+            <label>
+              <span>{{ activeTab === 'COMPARE' ? 'Quantity A' : 'Value A' }}</span>
+              <input type="number" [formControl]="form.controls.firstValue" placeholder="Value A">
+            </label>
+
+            <label>
+              <span>{{ activeTab === 'COMPARE' ? 'Quantity B' : 'Value B' }}</span>
+              <input type="number" [formControl]="form.controls.secondValue" placeholder="Value B">
+            </label>
+
+            <label>
+              <span>Unit A</span>
+              <select [formControl]="form.controls.firstUnit">
+                <option *ngFor="let unit of units[selectedCategory]" [value]="unit">{{ formatLabel(unit) }}</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Unit B</span>
+              <select [formControl]="form.controls.secondUnit">
+                <option *ngFor="let unit of units[selectedCategory]" [value]="unit">{{ formatLabel(unit) }}</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="operation-stack" *ngIf="activeTab === 'ARITHMETIC'">
+            <button
+              *ngFor="let operation of arithmeticOperations"
+              type="button"
+              class="operator-btn"
+              [class.active]="selectedArithmetic === operation"
+              (click)="selectedArithmetic = operation">
+              {{ operation === 'add' ? '+' : operation === 'subtract' ? '-' : operation === 'multiply' ? 'x' : '÷' }}
+            </button>
+          </div>
+
+          <div class="compare-visual glass-card" *ngIf="activeTab === 'COMPARE'">
+            <div class="bars">
+              <span class="bar-label">A</span>
+              <div class="bar-track">
+                <div
+                  class="bar-fill gold"
+                  [class.leading]="compareState === 'left'"
+                  [class.balanced]="compareState === 'equal'"
+                  [style.width.%]="compareScale.left"></div>
+              </div>
+            </div>
+            <div class="bars">
+              <span class="bar-label">B</span>
+              <div class="bar-track">
+                <div
+                  class="bar-fill green"
+                  [class.leading]="compareState === 'right'"
+                  [class.balanced]="compareState === 'equal'"
+                  [style.width.%]="compareScale.right"></div>
+              </div>
+            </div>
+            <p class="compare-copy">{{ compareCopy }}</p>
+          </div>
+
+          <button class="primary-btn action-btn" type="button" (click)="executeCurrentAction()">
+            {{ activeTab === 'ARITHMETIC' ? 'Calculate' : activeTab === 'COMPARE' ? 'Compare' : 'Convert' }}
+          </button>
+        </div>
+
+        <article class="result-panel">
+          <div class="result-box glass-card" *ngIf="result; else emptyState">
+            <p><strong>Operation:</strong> {{ result.operation }}</p>
+            <p><strong>Operand 1:</strong> {{ result.operand1 }}</p>
+            <p *ngIf="result.operand2"><strong>Operand 2:</strong> {{ result.operand2 }}</p>
+            <p *ngIf="!result.error" class="success-text"><strong>Result:</strong> {{ result.result }}</p>
+            <p *ngIf="result.error" class="error-text"><strong>Error:</strong> {{ result.error }}</p>
+          </div>
+          <ng-template #emptyState>
+            <div class="result-box glass-card placeholder">
+              <p>Result will appear here</p>
+            </div>
+          </ng-template>
+        </article>
+      </div>
+
+      <div *ngIf="activeTab === 'HISTORY'" class="history-wrap">
+        <div class="history-head">
+          <p *ngIf="currentUser?.isGuest">Guest history stays only in this browser session and is never sent to the backend.</p>
+          <button class="secondary-btn" type="button" (click)="clearHistory()">Clear history</button>
+        </div>
+
+        <div *ngIf="history.length; else historyEmpty" class="history-list">
+          <div class="history-item" *ngFor="let item of history">
+            <div>
+              <strong>{{ item.operationType }}</strong>
+              <p>{{ item.inputData }}</p>
+            </div>
+            <div>
+              <strong>{{ item.outputData }}</strong>
+              <p>{{ item.timestamp | date: 'medium' }}</p>
+            </div>
+          </div>
+        </div>
+
+        <ng-template #historyEmpty>
+          <p class="empty-copy centered">No history yet. Logged-in users will see backend-saved records here.</p>
+        </ng-template>
+      </div>
+    </section>
+  </section>
+</main>

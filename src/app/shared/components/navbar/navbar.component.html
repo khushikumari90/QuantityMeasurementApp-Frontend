@@ -1,0 +1,23 @@
+<header class="navbar glass-card">
+  <div class="brand">
+    <div class="brand-mark">
+      <span>QMA</span>
+    </div>
+    <div>
+      <h1>QMA Studio</h1>
+      <p>Precision measurement workspace</p>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="theme-btn" type="button" (click)="themeService.toggleTheme()">
+      <span class="theme-btn-icon">{{ currentThemeIcon }}</span>
+      <span>{{ currentThemeLabel }}</span>
+    </button>
+    <div class="user-pill" *ngIf="currentUser">
+      {{ currentUser.fullName }}
+      <span>{{ currentUser.isGuest ? 'Guest' : currentUser.provider }}</span>
+    </div>
+    <button class="secondary-btn" type="button" (click)="logoutClicked.emit()">Logout</button>
+  </div>
+</header>

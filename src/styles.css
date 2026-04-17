@@ -1,0 +1,181 @@
+:root {
+  --bg: #f3eee2;
+  --bg-elevated: rgba(252, 246, 231, 0.88);
+  --panel: rgba(255, 251, 241, 0.9);
+  --panel-strong: #fff9ea;
+  --panel-muted: rgba(221, 209, 176, 0.32);
+  --text-primary: #173428;
+  --text-muted: #5f786d;
+  --text-soft: #7d9288;
+  --gold: #e2b85d;
+  --gold-strong: #f3cb73;
+  --gold-soft: rgba(226, 184, 93, 0.18);
+  --green: #0d2f24;
+  --green-soft: #174131;
+  --green-strong: #081c15;
+  --border: rgba(23, 52, 40, 0.14);
+  --shadow: 0 26px 70px rgba(20, 42, 31, 0.14);
+  --success: #48c38f;
+  --danger: #ff8f8f;
+  --grid-line: rgba(23, 52, 40, 0.06);
+}
+
+body.dark-theme {
+  --bg: #03120d;
+  --bg-elevated: rgba(7, 27, 19, 0.92);
+  --panel: rgba(9, 41, 27, 0.9);
+  --panel-strong: #0c2f21;
+  --panel-muted: rgba(32, 76, 55, 0.5);
+  --text-primary: #f0ead8;
+  --text-muted: #82988c;
+  --text-soft: #a9bcaf;
+  --gold: #e2b85d;
+  --gold-strong: #f3cb73;
+  --gold-soft: rgba(226, 184, 93, 0.14);
+  --green: #0d2f24;
+  --green-soft: #143d2d;
+  --green-strong: #061811;
+  --border: rgba(221, 180, 94, 0.12);
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  --grid-line: rgba(221, 180, 94, 0.045);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(circle at 16% 18%, rgba(221, 180, 94, 0.12), transparent 26%),
+    radial-gradient(circle at 82% 30%, rgba(44, 126, 88, 0.1), transparent 24%),
+    linear-gradient(135deg, #f6f0e3 0%, var(--bg) 100%);
+  background-size: 72px 72px, 72px 72px, auto, auto, auto;
+  color: var(--text-primary);
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+body.dark-theme {
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(circle at 18% 18%, rgba(221, 180, 94, 0.1), transparent 26%),
+    radial-gradient(circle at 84% 24%, rgba(47, 135, 94, 0.11), transparent 22%),
+    linear-gradient(135deg, #02100b 0%, #051811 45%, #04110d 100%);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 80% 18%, rgba(221, 180, 94, 0.08), transparent 20%),
+    radial-gradient(circle at 18% 78%, rgba(29, 134, 91, 0.08), transparent 22%);
+  pointer-events: none;
+  animation: ambientShift 14s ease-in-out infinite alternate;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+input,
+select {
+  appearance: none;
+}
+
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent), var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), transparent 45%);
+  pointer-events: none;
+}
+
+.primary-btn,
+.secondary-btn {
+  min-height: 46px;
+  border-radius: 14px;
+  padding: 0.82rem 1.1rem;
+  font-weight: 800;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.primary-btn {
+  color: #171208;
+  border: 1px solid rgba(239, 202, 114, 0.55);
+  background: linear-gradient(90deg, #ddb45e 0%, #efc96f 52%, #e4ba62 100%);
+  box-shadow: 0 12px 28px rgba(221, 180, 94, 0.22);
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+  transform: translateY(-2px);
+}
+
+.secondary-btn {
+  color: var(--text-primary);
+  border: 1px solid rgba(221, 180, 94, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.page-shell {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+}
+
+@keyframes ambientShift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(10px, -12px, 0) scale(1.03);
+  }
+}
+
+@media (max-width: 1280px) {
+  html,
+  body {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  html,
+  body {
+    font-size: 13px;
+  }
+}
