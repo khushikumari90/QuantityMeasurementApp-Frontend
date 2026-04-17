@@ -1,0 +1,19 @@
+.toast {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 1100;
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.toast.success {
+  border-color: rgba(31, 143, 99, 0.34);
+}
+
+.toast.error {
+  border-color: rgba(214, 95, 95, 0.34);
+}

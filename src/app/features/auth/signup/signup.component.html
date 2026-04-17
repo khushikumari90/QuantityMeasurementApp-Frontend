@@ -1,0 +1,66 @@
+<section class="signup-shell">
+  <div class="signup-stage">
+    <section class="brand-panel">
+      <div class="brand-lockup">
+        <div class="brand-seal">K</div>
+        <p class="brand-kicker">Measurement Intelligence</p>
+        <h1>Build your<br>workspace</h1>
+        <div class="feature-pills">
+          <span><b>&#8646;</b> Convert</span>
+          <span><b>&#9878;</b> Compare</span>
+          <span><b>&#8721;</b> Calculate</span>
+        </div>
+        <p class="brand-copy">
+          Create an account to keep your measurement history, return to saved sessions, and use the same elegant interface across every tool.
+        </p>
+      </div>
+    </section>
+
+    <section class="signup-card glass-card">
+      <div class="auth-tabs">
+        <a class="tab-button" routerLink="/login">Sign In</a>
+        <button class="tab-button active" type="button">Create Account</button>
+      </div>
+
+      <!-- <p class="status-note" [class.error]="!authServiceAvailable">
+        {{ authServiceAvailable ? 'Auth service connected. New accounts can be created.' : 'Auth service is not reachable on port 8082 right now.' }}
+      </p> -->
+
+      <form [formGroup]="form" (ngSubmit)="signup()" class="signup-form">
+        <label>
+          <span>Full Name</span>
+          <div class="field-shell">
+            <span class="field-icon">&#9675;</span>
+            <input type="text" formControlName="fullName" placeholder="Khushi Kumari">
+          </div>
+        </label>
+
+        <label>
+          <span>Email Address</span>
+          <div class="field-shell">
+            <span class="field-icon">&#9993;</span>
+            <input type="email" formControlName="username" placeholder="you@example.com">
+          </div>
+        </label>
+
+        <label>
+          <span>Password</span>
+          <div class="field-shell">
+            <span class="field-icon">&#9673;</span>
+            <input type="password" formControlName="password" placeholder="Minimum 6 characters">
+          </div>
+        </label>
+
+        <label>
+          <span>Confirm Password</span>
+          <div class="field-shell">
+            <span class="field-icon">&#9673;</span>
+            <input type="password" formControlName="confirmPassword" placeholder="Repeat password">
+          </div>
+        </label>
+
+        <button class="primary-btn submit-btn" type="submit">Create Account <span>&#8594;</span></button>
+      </form>
+    </section>
+  </div>
+</section>
